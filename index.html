@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Signal Advantage — Buying Window Marketing for Technical Founders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400..600&family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas:        #0A0B0E;
+  --signal-yellow: #F7B731;
+  --yellow-deep:   #E0A21F;
+  --spike-pink:    #EB3B5A;
+  --pink-deep:     #C72947;
+  --text-white:    #FFFFFF;
+  --muted:         #B1B3B3;
+  --slate:         #6B7280;
+  --card-bg:       #111318;
+  --card-border:   rgba(255,255,255,.07);
+  --font-sans: 'Geist', system-ui, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--canvas);
+  color: var(--text-white);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+}
+h1 { font-weight: 600; font-size: clamp(36px, 5.5vw, 80px); letter-spacing: -0.045em; line-height: 1.04; }
+h2 { font-weight: 600; font-size: clamp(26px, 3.6vw, 44px); letter-spacing: -0.035em; line-height: 1.1; }
+h3 { font-weight: 600; font-size: clamp(18px, 2vw, 24px); letter-spacing: -0.025em; }
+em { font-family: var(--font-serif); font-style: italic; font-weight: 500; color: var(--signal-yellow); }
+em.pink { color: var(--spike-pink); }
+a { color: inherit; text-decoration: none; }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--signal-yellow); display: inline-block; flex-shrink: 0; }
+.dot.pink { background: var(--spike-pink); }
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 40px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+  background: rgba(10,11,14,.92);
+  backdrop-filter: blur(12px);
+}
+.wordmark { font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
+.wordmark span { font-family: var(--font-serif); font-style: italic; color: var(--signal-yellow); }
+.nav-cta {
+  display: inline-block;
+  background: var(--signal-yellow);
+  color: #000;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--spike-pink);
+  transition: transform .12s ease;
+}
+.nav-cta:hover { transform: translate(-1px,-1px); }
+
+/* ── HERO ── */
+.hero {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 100px 40px 80px;
+}
+.hero .eyebrow { margin-bottom: 28px; }
+.hero h1 { max-width: 16ch; margin-bottom: 28px; }
+.hero .sub {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 52ch;
+  line-height: 1.6;
+  margin-bottom: 38px;
+}
+.cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-block;
+  background: var(--signal-yellow);
+  color: #000;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 14px 26px;
+  border-radius: 10px;
+  box-shadow: 6px 6px 0 var(--spike-pink);
+  transition: transform .12s ease;
+}
+.btn-primary:hover { transform: translate(-1px,-1px); }
+.btn-secondary {
+  display: inline-block;
+  background: transparent;
+  color: var(--text-white);
+  border: 1px solid rgba(255,255,255,.3);
+  font-weight: 600;
+  font-size: 16px;
+  padding: 13px 25px;
+  border-radius: 10px;
+  transition: border-color .12s ease;
+}
+.btn-secondary:hover { border-color: rgba(255,255,255,.6); }
+
+/* signal trace */
+.trace {
+  margin: 56px 0;
+  border-top: 1px solid rgba(247,183,49,.2);
+  border-bottom: 1px solid rgba(247,183,49,.2);
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.trace .label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--signal-yellow);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.trace .active {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--spike-pink);
+  white-space: nowrap;
+}
+.trace svg { flex: 1; height: 34px; }
+
+/* ── STATS STRIP ── */
+.stats-strip {
+  background: var(--card-bg);
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+}
+.stats-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 40px;
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.stat .num {
+  font-weight: 600;
+  font-size: clamp(32px, 4vw, 44px);
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+.stat .num.y { color: var(--signal-yellow); }
+.stat .num.p { color: var(--spike-pink); }
+.stat .lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* ── SECTION WRAPPER ── */
+.section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 96px 40px;
+}
+.section-header { margin-bottom: 56px; }
+.section-header .eyebrow { margin-bottom: 16px; }
+.section-header h2 { max-width: 22ch; }
+.section-header .section-sub {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 54ch;
+  margin-top: 14px;
+}
+
+/* ── DELIVERABLES GRID ── */
+.deliverables-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+@media (max-width: 800px) {
+  .deliverables-grid { grid-template-columns: 1fr; }
+}
+.deliverable-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color .15s ease;
+}
+.deliverable-card:hover { border-color: rgba(247,183,49,.3); }
+.card-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .18em;
+  color: var(--signal-yellow);
+  text-transform: uppercase;
+}
+.deliverable-card h3 { line-height: 1.2; }
+.deliverable-card .card-hook {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.55;
+  flex: 1;
+}
+.card-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 22px;
+  border-top: 1px solid var(--card-border);
+}
+.card-items li {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.card-items li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--slate);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+.card-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--signal-yellow);
+  padding: 4px 10px;
+  border-radius: 4px;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.card-tag.pink { background: var(--spike-pink); color: #fff; }
+
+/* ── DIVIDER ── */
+.divider {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 40px;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+
+/* ── CASE STUDIES ── */
+.case-studies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.case-studies-grid .cs-wide { grid-column: 1 / -1; }
+@media (max-width: 700px) {
+  .case-studies-grid, .case-studies-grid .cs-wide { grid-column: 1; grid-template-columns: 1fr; }
+  .cs-wide { grid-column: unset !important; }
+}
+.case-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: border-color .15s ease;
+}
+.case-card:hover { border-color: rgba(247,183,49,.25); }
+.case-card.cs-wide { flex-direction: row; align-items: flex-start; gap: 48px; }
+@media (max-width: 700px) { .case-card.cs-wide { flex-direction: column; gap: 18px; } }
+.case-meta { display: flex; flex-direction: column; gap: 6px; }
+.case-meta .founder {
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.case-meta .company {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.result-num {
+  font-weight: 600;
+  font-size: clamp(34px, 5vw, 52px);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--signal-yellow);
+}
+.result-num.pk { color: var(--spike-pink); }
+.result-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.case-quote {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.6;
+  font-style: italic;
+  border-left: 2px solid rgba(247,183,49,.35);
+  padding-left: 16px;
+  flex: 1;
+}
+.case-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: rgba(255,255,255,.05);
+  border: 1px solid var(--card-border);
+  padding: 4px 10px;
+  border-radius: 4px;
+  display: inline-block;
+  align-self: flex-start;
+}
+.case-body { display: flex; flex-direction: column; gap: 18px; flex: 1; }
+.case-sidebar { display: flex; flex-direction: column; gap: 8px; min-width: 160px; }
+
+/* ── FINAL CTA ── */
+.final-cta {
+  background: var(--card-bg);
+  border-top: 1px solid var(--card-border);
+  border-bottom: 1px solid var(--card-border);
+}
+.final-cta-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 96px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.final-cta h2 { max-width: 18ch; }
+.final-cta .cta-sub {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 38ch;
+  margin-top: 12px;
+}
+.cta-right { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.cta-right .caption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── FOOTER ── */
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+footer .wm { font-weight: 600; font-size: 15px; }
+footer .wm em { color: var(--signal-yellow); }
+footer .f-right {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="wordmark">MD<span>L</span></div>
+  <a class="nav-cta" href="#">Book a Signal Call →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow"><span class="dot"></span> AI SIGNAL ADVANTAGE · BUYING WINDOW MARKETING</div>
+  <h1>You're not talking to the wrong people. You're talking to them at the <em>wrong time.</em></h1>
+  <p class="sub">MDL installs The Signal Channel for B2B technical service founders. We identify the 3% of your market already in a buying window and start the conversation. You take the call. You close the deal.</p>
+  <div class="cta-row">
+    <a class="btn-primary" href="#">Book a Signal Call →</a>
+    <a class="btn-secondary" href="#">See how it works</a>
+  </div>
+
+  <!-- signal trace graphic -->
+  <div class="trace">
+    <span class="label"><span class="dot"></span> SIGNAL · LIVE</span>
+    <svg viewBox="0 0 700 34" preserveAspectRatio="none">
+      <polyline fill="none" stroke="#F7B731" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+        points="0,17 60,17 90,17 110,6 130,28 150,17 240,17 265,17 285,9 305,25 325,17 400,17 430,17 450,4 470,30 490,17 560,17 590,17 610,8 630,26 650,17 700,17"/>
+    </svg>
+    <span class="active">+14 active</span>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat"><div class="num y">500+</div><div class="lbl">Conversations started / week</div></div>
+    <div class="stat"><div class="num p">$25M+</div><div class="lbl">In client results</div></div>
+    <div class="stat"><div class="num">&lt;40d</div><div class="lbl">To first deals</div></div>
+    <div class="stat"><div class="num y">10 min</div><div class="lbl">Your daily time input</div></div>
+    <div class="stat"><div class="num">14d</div><div class="lbl">Channel live</div></div>
+  </div>
+</div>
+
+<!-- DELIVERABLES -->
+<section class="section">
+  <div class="section-header">
+    <div class="eyebrow"><span class="dot"></span> WHAT WE INSTALL</div>
+    <h2>Three systems. One <em>channel.</em></h2>
+    <p class="section-sub">Agencies run your outbound and don't touch the offer. We rebuild both — then install the infrastructure and run it for you.</p>
+  </div>
+
+  <div class="deliverables-grid">
+
+    <!-- System 1 -->
+    <div class="deliverable-card">
+      <div class="card-num">System 01</div>
+      <h3>The Offer <em>Engine</em></h3>
+      <p class="card-hook">We rebuild what you sell before we sell it. Premium positioning, cold-traffic messaging, and the converting asset stack that decides whether anything downstream works at all.</p>
+      <ul class="card-items">
+        <li>Offer rebuild for cold traffic</li>
+        <li>Positioning &amp; repel-block copywriting</li>
+        <li>Cold-traffic messaging architecture</li>
+        <li>VSL script + landing page live</li>
+        <li>LinkedIn outbound system built</li>
+      </ul>
+      <span class="card-tag">Weeks 1 – 2</span>
+    </div>
+
+    <!-- System 2 -->
+    <div class="deliverable-card">
+      <div class="card-num">System 02</div>
+      <h3>The Signal <em>Channel</em></h3>
+      <p class="card-hook">AI signal targeting across five platforms — finding the 3% of your market in a buying window right now and starting the conversation for you. 10 minutes a day. We run the rest.</p>
+      <ul class="card-items">
+        <li>CRM + calendar build-out</li>
+        <li>200 – 500 warm conversations / week</li>
+        <li>Hot-lead enrichment within 24 hrs</li>
+        <li>Multi-channel follow-up cadence</li>
+        <li>Ongoing list refresh + daily management</li>
+      </ul>
+      <span class="card-tag pink">Ongoing</span>
+    </div>
+
+    <!-- System 3 -->
+    <div class="deliverable-card">
+      <div class="card-num">System 03</div>
+      <h3>The Close <em>Stack</em></h3>
+      <p class="card-hook">Everything that lives between "you booked a call" and "you closed the deal." Show-up flows, the close playbook, no-show recovery, and direct Slack access to Kara — M–F 9–5, no junior pass-off.</p>
+      <ul class="card-items">
+        <li>Show-up email flows + no-show recovery</li>
+        <li>Sales-call close playbook</li>
+        <li>Reactivation campaign templates</li>
+        <li>Day-30, 60, 90 formal reviews</li>
+        <li>Direct founder coaching via Slack</li>
+      </ul>
+      <span class="card-tag">Weeks 1 – 2 + Ongoing</span>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CASE STUDIES -->
+<section class="section">
+  <div class="section-header">
+    <div class="eyebrow"><span class="dot pink"></span> CLIENT RESULTS</div>
+    <h2>Real numbers. Named <em>founders.</em></h2>
+    <p class="section-sub">A case study only counts with a named founder, a specific number, and permission to publish. Every result below clears that bar.</p>
+  </div>
+
+  <div class="case-studies-grid">
+
+    <!-- Wesley — wide featured -->
+    <div class="case-card cs-wide">
+      <div class="case-sidebar">
+        <div class="result-num">$1M</div>
+        <div class="result-label">Deal contracted</div>
+        <div style="margin-top: 10px;">
+          <div class="result-num pk" style="font-size: 28px;">40 days</div>
+          <div class="result-label">From cold LinkedIn</div>
+        </div>
+        <div style="margin-top: 12px;">
+          <span class="case-tag">Enterprise deal size</span>
+        </div>
+      </div>
+      <div class="case-body">
+        <div class="case-meta">
+          <div class="founder">Wesley Cook</div>
+          <div class="company">CEO · FP Complete</div>
+        </div>
+        <blockquote class="case-quote">"We're about to close on a million dollar deal. We're now doing 1–2 deals a quarter, and it's already put us in a situation where we are striving to meet growth demand."</blockquote>
+        <p style="font-size: 14px; color: var(--muted);">Before MDL: did every meeting in person to land a client. Tried agencies and hires for years and could never generate deals outside of flying to conferences. Now runs 1–2 deals per quarter from cold LinkedIn alone.</p>
+      </div>
+    </div>
+
+    <!-- Emilio -->
+    <div class="case-card">
+      <div class="case-meta">
+        <div class="founder">Emilio Baez</div>
+        <div class="company">Co-Founder &amp; President · Developers.Net</div>
+      </div>
+      <div>
+        <div class="result-num">$336K</div>
+        <div class="result-label">Contract signed in 40 days</div>
+      </div>
+      <blockquote class="case-quote">"Something is working. We're seeing it move."</blockquote>
+      <p style="font-size: 14px; color: var(--muted);">Nearshore dev — one of the most saturated B2B markets. 3–5 appointments per week within 4 weeks. Still a client two years later. First time any outbound strategy had ever worked for them.</p>
+      <span class="case-tag">Saturated market</span>
+    </div>
+
+    <!-- Kendra -->
+    <div class="case-card">
+      <div class="case-meta">
+        <div class="founder">Kendra Bassi</div>
+        <div class="company">COO · CommonPlaces Interactive</div>
+      </div>
+      <div>
+        <div class="result-num pk">$100K</div>
+        <div class="result-label">Deal in pipeline</div>
+      </div>
+      <blockquote class="case-quote">"Today I have 3 discovery calls. It's been a good while since we last had that. I'm very excited."</blockquote>
+      <p style="font-size: 14px; color: var(--muted);">Filled a dry pipeline fast. Three discovery calls in a single day after install — a first for the company.</p>
+      <span class="case-tag">Pipeline from zero</span>
+    </div>
+
+    <!-- Quinton -->
+    <div class="case-card">
+      <div class="case-meta">
+        <div class="founder">Quinton Newman</div>
+        <div class="company">Founder · Capri AI</div>
+      </div>
+      <div>
+        <div class="result-num">$18K</div>
+        <div class="result-label">Cash on launch day</div>
+      </div>
+      <blockquote class="case-quote">"Her team handled everything and I just had to show up to the call."</blockquote>
+      <p style="font-size: 14px; color: var(--muted);">Done-for-you from day one. Strategy built start to finish by the MDL team. Quinton's job: take the call, close the deal.</p>
+      <span class="case-tag">Done-for-you</span>
+    </div>
+
+    <!-- Ravi -->
+    <div class="case-card">
+      <div class="case-meta">
+        <div class="founder">Ravi Tandra</div>
+        <div class="company">CEO &amp; Founder · ProvenBase</div>
+      </div>
+      <div>
+        <div class="result-num">$65K</div>
+        <div class="result-label">First win outside referrals</div>
+      </div>
+      <blockquote class="case-quote">"Totally worth it for any founder for a very friction free experience."</blockquote>
+      <p style="font-size: 14px; color: var(--muted);">First-ever contract outside their referral network within 6 weeks — and beat out a major competitor to close it.</p>
+      <span class="case-tag">Off referrals</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <div class="final-cta-inner">
+    <div>
+      <div class="eyebrow" style="margin-bottom: 16px;"><span class="dot"></span> THE SIGNAL CHECK · 45 MIN</div>
+      <h2>You don't need more leads. You need to target the <em>3%</em> already buying.</h2>
+      <p class="cta-sub">A 45-minute diagnostic with Kara. No pitch. We either confirm the math works for your business or tell you it doesn't. That's it.</p>
+    </div>
+    <div class="cta-right">
+      <a class="btn-primary" href="#">Book a Signal Call →</a>
+      <span class="caption">$8K to build it · $750/mo to run it · 15% rev share</span>
+      <span class="caption" style="color: var(--spike-pink);">We don't get paid unless you do.</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wm">MD<em>L</em></div>
+  <div class="f-right">AI Signal Advantage · mdlhouse.com</div>
+</footer>
+
+</body>
+</html>
